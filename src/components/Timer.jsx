@@ -21,7 +21,16 @@ function Timer({ onSkip, timeout }) {
     return () => clearInterval(interval);
   }, []);
 
-  return <progress max={timeout} value={remainingTime} />;
+  return (
+    <div className="w-2/3 h-2 bg-gray-200 rounded-full overflow-hidden m-4">
+      <div
+        className="h-full bg-sky-400 transition-all duration-100"
+        style={{
+          width: `${(remainingTime / timeout) * 100}%`,
+        }}
+      />
+    </div>
+  );
 }
 
 export { Timer };
