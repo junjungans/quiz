@@ -1,16 +1,6 @@
-import { useState } from "react";
 import { questions } from "../questions";
 
-function Question() {
-  const [answers, setAnswers] = useState([]);
-  const questionIndex = answers.length;
-
-  function onSelectAnswer(answerIndex) {
-    setAnswers((prevAnswers) => {
-      return [...prevAnswers, answerIndex];
-    });
-  }
-
+function Question({ questionIndex, onSelectAnswer }) {
   return (
     <div>
       <h2>{questions[questionIndex].question}</h2>
