@@ -14,7 +14,7 @@ function Question({ questionIndex, onSelectAnswer }) {
       <ul className="mt-2">
         {questions[questionIndex].options.map((option, index) => (
           <li key={index} className="p-1">
-            <button className="bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded w-md font-mono" onClick={() => onSelectAnswer(index)}>{option}</button>
+            <button className="bg-sky-400 hover:bg-sky-700 text-white font-bold py-2 px-4 rounded w-md font-mono" onClick={() => onSelectAnswer(index)}>{option}</button>
           </li>
         ))}
       </ul>
