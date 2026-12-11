@@ -110,3 +110,5 @@ const questions = [
     explanation: "Express error-handling middleware uses four parameters: err, req, res, and next."
   }
 ];
+
+export { questions };
