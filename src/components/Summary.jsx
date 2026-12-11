@@ -1,8 +1,11 @@
+import { useContext } from "react";
 import { questions } from "../questions";
+import { AnswerContex } from "../store/answers-context";
 
-function Summary({ answers }) {
+function Summary() {
+  const { answers } = useContext(AnswerContex);
   const score = questions.reduce((acc, question, index) => {
-    if (answers[index] == question.correctAnswer) {
+    if (answers[index] == question.correctAnswerIndex) {
       acc++;
     }
     return acc;

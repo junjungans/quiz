@@ -1,27 +1,24 @@
 import { Question } from "./Question";
-import { useCallback, useState } from "react";
 import { Summary } from "./Summary";
+import { AnswerContex } from "../store/answers-context";
+import { useContext } from "react";
 import { questions } from "../questions";
 
 function Quiz() {
-  const [answers, setAnswers] = useState([]);
+  const { answers } = useContext(AnswerContex);
   const questionIndex = answers.length;
 
-  const onSelectAnswer = useCallback((answerIndex) => {
-    setAnswers((prevAnswers) => {
-      return [...prevAnswers, answerIndex];
-    });
-  });
-
-  let content = (
-    <Question questionIndex={questionIndex} onSelectAnswer={onSelectAnswer} />
-  );
+  let content = <Question />;
 
   if (questionIndex === questions.length) {
-    content = <Summary answers={answers} />;
+    content = <Summary />;
   }
 
-  return <div className="flex h-full w-full items-center justify-center">{content}</div>;
+  return (
+    <div className="flex h-full w-full items-center justify-center">
+      {content}
+    </div>
+  );
 }
 
 export { Quiz };
