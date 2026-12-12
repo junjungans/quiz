@@ -1,4 +1,5 @@
-import { useEffect, useState } from "react";
+import { useContext, useEffect, useState } from "react";
+import { AnswerContex } from "../../store/answers-context";
 
 const color = {
   unanswered: "bg-sky-400",
@@ -7,7 +8,9 @@ const color = {
   wrong: "bg-red-400",
 };
 
-function Timer({ onSkip, timeout, status }) {
+function Timer() {
+  const { onSkip, gameStatus } = useContext(AnswerContex);
+  const timeout = gameStatus === "unanswered" ? 10000 : 1000;
   const [remainingTime, setRemainingTime] = useState(timeout);
 
   useEffect(() => {
@@ -31,7 +34,7 @@ function Timer({ onSkip, timeout, status }) {
   return (
     <div className="w-2/3 h-2 bg-gray-200 rounded-full overflow-hidden m-4">
       <div
-        className={`h-full transition-all duration-100 ${color[status]}`}
+        className={`h-full transition-all duration-100 ${color[gameStatus]}`}
         style={{
           width: `${(remainingTime / timeout) * 100}%`,
         }}

@@ -1,16 +1,20 @@
-import { Question } from "./Question";
+import { Question } from "./question/Question";
 import { Summary } from "./Summary";
 import { AnswerContex } from "../store/answers-context";
 import { useContext } from "react";
 import { questions } from "../questions";
 
 function Quiz() {
-  const { answers } = useContext(AnswerContex);
-  const questionIndex = answers.length;
+  const { answers, gameStatus } = useContext(AnswerContex);
+  const questionIndex =
+    gameStatus === "unanswered" ? answers.length : answers.length - 1;
+  const questionObject = questions[questionIndex];
 
-  let content = <Question />;
+  let content = (
+    <Question key={questionIndex} questionObject={questionObject} />
+  );
 
-  if (questionIndex === questions.length) {
+  if (gameStatus === "over") {
     content = <Summary />;
   }
 

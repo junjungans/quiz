@@ -8,7 +8,7 @@ const questions = [
       "A frontend UI library",
       "A JavaScript testing framework"
     ],
-    correctAnswerIndex: 0,
+    correctAnswer: "A JavaScript framework for building web applications and APIs",
     explanation: "Express.js is a Node.js web framework used to build web applications and APIs."
   },
   {
@@ -20,7 +20,7 @@ const questions = [
       "node install express",
       "npm add node-express"
     ],
-    correctAnswerIndex: 0,
+    correctAnswer: "npm install express",
     explanation: "npm install express installs Express.js as a project dependency."
   },
   {
@@ -32,7 +32,7 @@ const questions = [
       "new Express()",
       "http.createExpress()"
     ],
-    correctAnswerIndex: 1,
+    correctAnswer: "const app = express()",
     explanation: "Calling express() creates an Express application instance."
   },
   {
@@ -44,7 +44,7 @@ const questions = [
       "app.get()",
       "app.fetch()"
     ],
-    correctAnswerIndex: 2,
+    correctAnswer: "app.get()",
     explanation: "app.get() registers a route handler for HTTP GET requests."
   },
   {
@@ -56,7 +56,7 @@ const questions = [
       "A JavaScript compiler",
       "A frontend event handler"
     ],
-    correctAnswerIndex: 0,
+    correctAnswer: "A function that executes during the request-response cycle",
     explanation: "Middleware functions can access the request and response objects and execute code during the request-response cycle."
   },
   {
@@ -68,7 +68,7 @@ const questions = [
       "express.static()",
       "express.router()"
     ],
-    correctAnswerIndex: 0,
+    correctAnswer: "express.json()",
     explanation: "express.json() parses incoming requests with JSON payloads."
   },
   {
@@ -80,7 +80,7 @@ const questions = [
       "Creates a new route",
       "Starts the Express server"
     ],
-    correctAnswerIndex: 1,
+    correctAnswer: "What does res.send() do?",
     explanation: "res.send() sends an HTTP response to the client."
   },
   {
@@ -92,7 +92,7 @@ const questions = [
       "Express restarts the server",
       "The middleware executes again"
     ],
-    correctAnswerIndex: 1,
+    correctAnswer: "The request may remain pending",
     explanation: "Without next() or a response, the request-response cycle may remain unfinished."
   },
   {
@@ -104,7 +104,7 @@ const questions = [
       "req.params.id",
       "req.url.id"
     ],
-    correctAnswerIndex: 2,
+    correctAnswer: "req.params.id",
     explanation: "Express stores route parameters in req.params."
   },
   {
@@ -116,7 +116,7 @@ const questions = [
       "(err, req, res, next) => {}",
       "(req, err, res, next) => {}"
     ],
-    correctAnswerIndex: 2,
+    correctAnswer: "(err, req, res, next) => {}",
     explanation: "Express error-handling middleware uses four parameters: err, req, res, and next."
   }
 ];
