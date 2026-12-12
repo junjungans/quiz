@@ -1,6 +1,13 @@
 import { useEffect, useState } from "react";
 
-function Timer({ onSkip, timeout }) {
+const color = {
+  unanswered: "bg-sky-400",
+  answered: "bg-orange-400",
+  correct: "bg-green-400",
+  wrong: "bg-red-400",
+};
+
+function Timer({ onSkip, timeout, status }) {
   const [remainingTime, setRemainingTime] = useState(timeout);
 
   useEffect(() => {
@@ -24,7 +31,7 @@ function Timer({ onSkip, timeout }) {
   return (
     <div className="w-2/3 h-2 bg-gray-200 rounded-full overflow-hidden m-4">
       <div
-        className="h-full bg-sky-400 transition-all duration-100"
+        className={`h-full transition-all duration-100 ${color[status]}`}
         style={{
           width: `${(remainingTime / timeout) * 100}%`,
         }}
